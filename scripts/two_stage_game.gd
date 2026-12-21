@@ -374,7 +374,6 @@ func _build_background(number: int) -> void:
         old_background.free()
     var parallax := ParallaxBackground.new()
     parallax.name = "StageParallax"
-    parallax.z_index = -100
     add_child(parallax)
     move_child(parallax, 0)
     var prefix := "cavern" if number == 1 else "cliffs"
