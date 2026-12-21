@@ -25,7 +25,6 @@ var environment_time := 0.0
 func _ready() -> void:
     _ensure_input_actions()
     stage_number = GameState.current_stage
-    _build_background(stage_number)
     world_root = Node2D.new()
     world_root.name = "World"
     add_child(world_root)
@@ -371,7 +370,8 @@ func _add_overlay_button(caption: String, callback: Callable) -> void:
 func _build_background(number: int) -> void:
     var old_background := get_node_or_null("StageParallax")
     if is_instance_valid(old_background):
-        old_background.queue_free()
+        remove_child(old_background)
+        old_background.free()
     var parallax := ParallaxBackground.new()
     parallax.name = "StageParallax"
     parallax.z_index = -100
