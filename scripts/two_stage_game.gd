@@ -5,7 +5,7 @@ const FLOOR_Y := 620.0
 const HeroScript = preload("res://scripts/player_controller.gd")
 const EnemyScript = preload("res://scripts/enemy_controller.gd")
 
-var hero: PrototypeHero
+var world_root: Node2D\nvar hero: PrototypeHero
 var enemies: Array[PrototypeEnemy] = []
 var hud: CanvasLayer
 var status_label: Label
@@ -209,7 +209,7 @@ func _refresh_hud() -> void:
     var skills := ", ".join(GameState.unlocked_techniques)
     status_label.text = "KARATE  " + str(roundi(GameState.karate_power)) + "     SKILLS  " + (skills if skills != "" else "Basic")
 
-func _show_message(message: String) -> void:
+func _use_medicine() -> void:\n    if stage_complete or game_over:\n        return\n    if GameState.heal_with_medicine():\n        _show_message("Medicine used")\n    else:\n        _show_message("No medicine available / health is full")\n\nfunc _show_message(message: String) -> void:
     if is_instance_valid(action_message):
         action_message.text = message
 
