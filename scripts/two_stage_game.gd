@@ -24,10 +24,11 @@ var environment_time := 0.0
 
 func _ready() -> void:
     _ensure_input_actions()
+    stage_number = GameState.current_stage
+    _build_background(stage_number)
     world_root = Node2D.new()
     world_root.name = "World"
     add_child(world_root)
-    stage_number = GameState.current_stage
     _build_stage(stage_number)
     _build_hud()
     GameState.stats_changed.connect(_refresh_hud)
@@ -76,6 +77,7 @@ func _build_stage(number: int) -> void:
     boss_spawned = false
     stage_number = clampi(number, 1, 2)
     GameState.begin_stage(stage_number)
+    _build_background(stage_number)
 
     _create_platform(Vector2(WORLD_WIDTH * 0.5, FLOOR_Y + 35.0), Vector2(WORLD_WIDTH, 70.0))
     _create_boundary(Vector2(-20, 300))
@@ -366,55 +368,44 @@ func _add_overlay_button(caption: String, callback: Callable) -> void:
     button.pressed.connect(callback)
     overlay_buttons.append(button)
 
+func _build_background(number: int) -> void:
+    var old_background := get_node_or_null("StageParallax")
+    if is_instance_valid(old_background):
+        old_background.queue_free()
+    var parallax := ParallaxBackground.new()
+    parallax.name = "StageParallax"
+    parallax.z_index = -100
+    add_child(parallax)
+    move_child(parallax, 0)
+    var prefix := "cavern" if number == 1 else "cliffs"
+    var scales := [Vector2(0.12, 0.85), Vector2(0.34, 0.95), Vector2(0.62, 1.0)]
+    var layer_names := ["far", "mid", "front"]
+    for i in range(layer_names.size()):
+        var layer := ParallaxLayer.new()
+        layer.motion_scale = scales[i]
+        layer.motion_mirroring = Vector2(1280.0, 0.0)
+        var artwork := Sprite2D.new()
+        artwork.texture = load("res://assets/backgrounds/" + prefix + "_" + layer_names[i] + ".svg")
+        artwork.position = Vector2(640.0, 360.0)
+        artwork.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+        artwork.centered = true
+        layer.add_child(artwork)
+        parallax.add_child(layer)
+
 func _draw() -> void:
+    # Foreground atmosphere is animated independently of the painted parallax layers.
     if stage_number == 1:
-        # Crystal Cavern: slow bioluminescent pulses and drifting mineral dust.
-        draw_rect(Rect2(0, 0, WORLD_WIDTH, 620), Color("#142f35"))
-        for i in range(9):
-            var x := float(i) * 330.0
-            var peak := 170.0 + float((i * 43) % 120)
-            draw_colored_polygon(PackedVector2Array([
-                Vector2(x, 500), Vector2(x + 130, peak), Vector2(x + 280, 500)
-            ]), Color("#315b4b"))
-        draw_rect(Rect2(0, 580, WORLD_WIDTH, 80), Color("#365b3d"))
-        for i in range(12):
-            var crystal_x := 160.0 + float(i) * 210.0
-            var crystal_y := 260.0 + float((i * 31) % 120)
-            var pulse := 0.5 + 0.5 * sin(environment_time * 1.8 + float(i) * 0.8)
-            draw_circle(Vector2(crystal_x, crystal_y), 15.0 + pulse * 7.0, Color(0.18, 0.78, 0.76, 0.08 + pulse * 0.10))
-            draw_colored_polygon(PackedVector2Array([
-                Vector2(crystal_x, crystal_y - 13.0 - pulse * 3.0),
-                Vector2(crystal_x + 7.0, crystal_y),
-                Vector2(crystal_x, crystal_y + 13.0 + pulse * 3.0),
-                Vector2(crystal_x - 7.0, crystal_y)
-            ]), Color(0.42, 0.88, 0.84, 0.45 + pulse * 0.45))
-        for i in range(34):
-            var mote_x := fposmod(float(i) * 137.0 + environment_time * (12.0 + float(i % 4) * 3.0), WORLD_WIDTH)
-            var mote_y := 110.0 + float((i * 71) % 420) + sin(environment_time * 1.3 + float(i)) * 12.0
-            var mote_alpha := 0.25 + 0.35 * (0.5 + 0.5 * sin(environment_time * 2.0 + float(i)))
-            draw_circle(Vector2(mote_x, mote_y), 2.0 + float(i % 3) * 0.5, Color(0.62, 0.94, 0.82, mote_alpha))
+        for i in range(30):
+            var mote_x := fposmod(float(i) * 137.0 + environment_time * (10.0 + float(i % 4) * 3.0), WORLD_WIDTH)
+            var mote_y := 100.0 + float((i * 71) % 440) + sin(environment_time * 1.2 + float(i)) * 12.0
+            var alpha := 0.18 + 0.28 * (0.5 + 0.5 * sin(environment_time * 1.8 + float(i)))
+            draw_circle(Vector2(mote_x, mote_y), 2.0 + float(i % 3) * 0.5, Color(0.62, 0.96, 0.86, alpha))
     else:
-        # Monsoon Cliffs: animated rainfall, moving mist and waterfall ribbons.
-        draw_rect(Rect2(0, 0, WORLD_WIDTH, 620), Color("#243c4b"))
-        for i in range(8):
-            var x := float(i) * 360.0
-            draw_colored_polygon(PackedVector2Array([
-                Vector2(x, 500), Vector2(x + 110, 180 + float((i * 29) % 130)),
-                Vector2(x + 270, 500)
-            ]), Color("#385e69"))
-        draw_rect(Rect2(0, 580, WORLD_WIDTH, 80), Color("#31505a"))
-        for i in range(10):
-            var cliff_x := float(i) * 280.0
-            draw_line(Vector2(cliff_x, 0), Vector2(cliff_x + 90, 620), Color("#547b86"), 3.0)
-        for i in range(72):
-            var rain_x := fposmod(float(i) * 97.0 + environment_time * (180.0 + float(i % 5) * 24.0), WORLD_WIDTH)
-            var rain_y := fposmod(float(i) * 71.0 + environment_time * (360.0 + float(i % 3) * 38.0), 660.0)
-            draw_line(Vector2(rain_x, rain_y), Vector2(rain_x - 11.0, rain_y + 24.0), Color(0.62, 0.82, 0.91, 0.26 + float(i % 3) * 0.08), 1.5)
+        for i in range(70):
+            var rain_x := fposmod(float(i) * 97.0 + environment_time * (175.0 + float(i % 5) * 24.0), WORLD_WIDTH)
+            var rain_y := fposmod(float(i) * 71.0 + environment_time * (340.0 + float(i % 3) * 38.0), 700.0)
+            draw_line(Vector2(rain_x, rain_y), Vector2(rain_x - 10.0, rain_y + 23.0), Color(0.72, 0.88, 0.95, 0.20 + float(i % 3) * 0.06), 1.4)
         for i in range(7):
-            var mist_x := fposmod(float(i) * 410.0 + environment_time * (16.0 + float(i % 2) * 9.0), WORLD_WIDTH + 260.0) - 130.0
-            var mist_y := 330.0 + float((i * 47) % 180) + sin(environment_time * 0.55 + float(i)) * 9.0
-            draw_circle(Vector2(mist_x, mist_y), 48.0 + float(i % 3) * 12.0, Color(0.72, 0.86, 0.90, 0.035))
-        for i in range(5):
-            var stream_x := 210.0 + float(i) * 510.0
-            var wave := sin(environment_time * 2.4 + float(i)) * 4.0
-            draw_line(Vector2(stream_x + wave, 160), Vector2(stream_x - wave, 530), Color(0.45, 0.78, 0.86, 0.35), 5.0)
+            var mist_x := fposmod(float(i) * 410.0 + environment_time * (14.0 + float(i % 2) * 8.0), WORLD_WIDTH + 260.0) - 130.0
+            var mist_y := 330.0 + float((i * 47) % 180) + sin(environment_time * 0.5 + float(i)) * 8.0
+            draw_circle(Vector2(mist_x, mist_y), 48.0 + float(i % 3) * 12.0, Color(0.78, 0.9, 0.94, 0.025))
