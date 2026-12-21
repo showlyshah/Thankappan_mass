@@ -135,6 +135,7 @@ func _build_stage(number: int) -> void:
         _spawn_coin(1330, 435)
         _spawn_coin(1850, 475)
         _spawn_coin(2180, 445)
+    queue_redraw()
 
 func _create_platform(at: Vector2, size: Vector2) -> void:
     var body := StaticBody2D.new()
