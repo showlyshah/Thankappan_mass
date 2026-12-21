@@ -4,6 +4,7 @@ const WORLD_WIDTH := 2600.0
 const FLOOR_Y := 620.0
 const HeroScript = preload("res://scripts/player_controller.gd")
 const EnemyScript = preload("res://scripts/enemy_controller.gd")
+const CoinScript = preload("res://scripts/coin_pickup.gd")
 
 var world_root: Node2D
 var hero: PrototypeHero
@@ -183,8 +184,7 @@ func _spawn_enemy(x: float, boss: bool) -> void:
         _show_message(enemy.boss_name + " challenges you!")
 
 func _spawn_coin(x: float, y: float) -> void:
-    var coin := Area2D.new()
-    coin.set_script(load("res://scripts/coin_pickup.gd"))
+    var coin: Area2D = CoinScript.new()
     coin.position = Vector2(x, y)
     var coin_shape := CollisionShape2D.new()
     var circle := CircleShape2D.new()
