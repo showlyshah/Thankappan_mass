@@ -254,6 +254,14 @@ func _build_hud() -> void:
     panel.position = Vector2(18, 14)
     panel.custom_minimum_size = Vector2(390, 112)
     hud.add_child(panel)
+    var panel_style := StyleBoxFlat.new()
+    panel_style.bg_color = Color(0.025, 0.055, 0.105, 0.88)
+    panel_style.border_color = Color(0.28, 0.72, 0.91, 0.95)
+    panel_style.set_border_width_all(2)
+    panel_style.set_corner_radius_all(18)
+    panel_style.shadow_color = Color(0.0, 0.0, 0.0, 0.42)
+    panel_style.shadow_size = 12
+    panel.add_theme_stylebox_override("panel", panel_style)
     var stack := VBoxContainer.new()
     panel.add_child(stack)
     stage_label = Label.new()
@@ -282,7 +290,7 @@ func _make_touch_style(fill: Color, outline: Color) -> StyleBoxFlat:
     style.bg_color = fill
     style.border_color = outline
     style.set_border_width_all(3)
-    style.set_corner_radius_all(18)
+    style.set_corner_radius_all(52)
     style.content_margin_left = 5.0
     style.content_margin_right = 5.0
     style.content_margin_top = 5.0
@@ -302,9 +310,23 @@ func _add_action_button(caption: String, action: String, at: Vector2, size: Vect
     button.add_theme_color_override("font_pressed_color", Color("#ffe1a1"))
     button.add_theme_color_override("font_outline_color", Color("#17232b"))
     button.add_theme_constant_override("outline_size", 2)
-    button.add_theme_stylebox_override("normal", _make_touch_style(Color(0.08, 0.14, 0.19, 0.86), Color(0.55, 0.72, 0.78, 0.92)))
-    button.add_theme_stylebox_override("hover", _make_touch_style(Color(0.12, 0.23, 0.29, 0.94), Color(0.82, 0.89, 0.83, 1.0)))
-    button.add_theme_stylebox_override("pressed", _make_touch_style(Color(0.56, 0.27, 0.16, 0.98), Color(1.0, 0.78, 0.42, 1.0)))
+    var base_fill := Color(0.035, 0.22, 0.43, 0.92)
+    var edge := Color(0.22, 0.78, 1.0, 1.0)
+    if action == "attack":
+        base_fill = Color(0.48, 0.055, 0.075, 0.94)
+        edge = Color(1.0, 0.35, 0.28, 1.0)
+    elif action == "block":
+        base_fill = Color(0.035, 0.32, 0.22, 0.94)
+        edge = Color(0.35, 1.0, 0.65, 1.0)
+    elif action == "skill":
+        base_fill = Color(0.40, 0.23, 0.035, 0.95)
+        edge = Color(1.0, 0.78, 0.28, 1.0)
+    elif action == "medicine":
+        base_fill = Color(0.34, 0.035, 0.12, 0.94)
+        edge = Color(1.0, 0.38, 0.52, 1.0)
+    button.add_theme_stylebox_override("normal", _make_touch_style(base_fill, edge))
+    button.add_theme_stylebox_override("hover", _make_touch_style(base_fill.lightened(0.18), edge.lightened(0.12)))
+    button.add_theme_stylebox_override("pressed", _make_touch_style(base_fill.lightened(0.32), Color(1.0, 0.9, 0.65, 1.0)))
     hud.add_child(button)
     if just_pressed:
         button.pressed.connect(_use_medicine)
