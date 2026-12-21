@@ -432,15 +432,27 @@ func _make_touch_controls(root: Control) -> void:
     var left := _ui_button(root, "◀", Vector2(28, -112), Vector2(76, 76), Control.PRESET_BOTTOM_LEFT)
     var right := _ui_button(root, "▶", Vector2(116, -112), Vector2(76, 76), Control.PRESET_BOTTOM_LEFT)
     left.button_down.connect(func(): move_axis.x = -1.0)
-    left.button_up.connect(func(): if move_axis.x < 0: move_axis.x = 0.0)
+    left.button_up.connect(func():
+        if move_axis.x < 0:
+            move_axis.x = 0.0
+    )
     right.button_down.connect(func(): move_axis.x = 1.0)
-    right.button_up.connect(func(): if move_axis.x > 0: move_axis.x = 0.0)
+    right.button_up.connect(func():
+        if move_axis.x > 0:
+            move_axis.x = 0.0
+    )
     var forward := _ui_button(root, "▲", Vector2(72, -200), Vector2(76, 76), Control.PRESET_BOTTOM_LEFT)
     forward.button_down.connect(func(): move_axis.y = -1.0)
-    forward.button_up.connect(func(): if move_axis.y < 0: move_axis.y = 0.0)
+    forward.button_up.connect(func():
+        if move_axis.y < 0:
+            move_axis.y = 0.0
+    )
     var back := _ui_button(root, "▼", Vector2(72, -112), Vector2(76, 76), Control.PRESET_BOTTOM_LEFT)
     back.button_down.connect(func(): move_axis.y = 1.0)
-    back.button_up.connect(func(): if move_axis.y > 0: move_axis.y = 0.0)
+    back.button_up.connect(func():
+        if move_axis.y > 0:
+            move_axis.y = 0.0
+    )
     var attack := _ui_button(root, "KICK", Vector2(-190, -112), Vector2(92, 82), Control.PRESET_BOTTOM_RIGHT)
     attack.button_down.connect(func(): touch_flags.attack = true)
     var block := _ui_button(root, "GUARD", Vector2(-292, -88), Vector2(82, 68), Control.PRESET_BOTTOM_RIGHT)
@@ -465,8 +477,11 @@ func _ui_button(root: Control, caption: String, offset: Vector2, dimensions: Vec
     normal.set_border_width_all(2)
     normal.set_corner_radius_all(18)
     b.add_theme_stylebox_override("normal", normal)
-    var pressed := normal.duplicate()
+    var pressed := StyleBoxFlat.new()
     pressed.bg_color = Color(0.45, 0.22, 0.12, 0.92)
+    pressed.border_color = normal.border_color
+    pressed.set_border_width_all(2)
+    pressed.set_corner_radius_all(18)
     b.add_theme_stylebox_override("pressed", pressed)
     root.add_child(b)
     return b
@@ -501,7 +516,10 @@ func _say(text: String, duration: float) -> void:
     message_label.text = text
     var tween := create_tween()
     tween.tween_interval(duration)
-    tween.tween_callback(func(): if is_instance_valid(message_label) and message_label.text == text: message_label.text = "")
+    tween.tween_callback(func():
+        if is_instance_valid(message_label) and message_label.text == text:
+            message_label.text = ""
+    )
 
 func _mat(color: Color, roughness := 0.88, metallic := 0.0) -> StandardMaterial3D:
     var m := StandardMaterial3D.new()
@@ -561,7 +579,7 @@ func _limb(parent: Node3D, start: Vector3, finish: Vector3, radius: float, color
     mesh_node.mesh = mesh
     mesh_node.material_override = _mat(color)
     mesh_node.position = Vector3.ZERO
-    mesh_node.rotation.x = PI * 0.5
+    mesh_node.rotation.x = 0.0
     pivot.add_child(mesh_node)
     return pivot
 
