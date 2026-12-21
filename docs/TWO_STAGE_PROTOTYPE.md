@@ -1,0 +1,50 @@
+# Two-Stage Prototype — Test Contract
+
+## Purpose
+A deliberately small playable skeleton for user testing before content expansion.
+
+## Stage 1 — Crystal Cavern
+- Tutorial-friendly opening stage.
+- Three basic enemies and a final boss: Stone-Fist Karan.
+- Boss awards the permanent **Monsoon Breaker** Karate technique.
+- 5 coins per basic enemy; 10 coins for the boss.
+
+## Stage 2 — Monsoon Cliffs
+- More vertical platform layout and a faster enemy mix.
+- Four basic enemies and a final boss: Monsoon Warden.
+- Boss awards the permanent **Thunder Palm** Karate technique.
+- Retains Stage 1 technique progression.
+- 5 coins per basic enemy; 10 coins for the boss.
+
+## Prototype rules
+- Hero baseline health: 100.
+- Hero base Karate hit: 10 damage.
+- Basic enemy health: 30 in Stage 1, 38 in Stage 2.
+- Boss health: 120 in Stage 1, 145 in Stage 2.
+- Boss contact attack damage: 11; basic enemy damage: 6 or 7.
+- Blocking reduces incoming damage to 25% while held.
+- Medicine restores 1% max health in Stage 1 and 2% in Stage 2; carried medicine is limited.
+- Each defeated basic enemy awards 5 coins; boss awards 10.
+- Permanent upgrade caps remain 20% health and 20% Karate power.
+- Progress is saved locally using Godot ConfigFile.
+
+## Controls
+Keyboard:
+- Move: A/D or arrow keys
+- Jump: Space, W or Up
+- Attack: J or Z
+- Block: K or X
+- Medicine: H
+
+Touch:
+- On-screen left/right, jump, hit, guard and medicine buttons.
+
+## Acceptance boundary
+This prototype is not yet user-accepted. Once the user accepts Stage 1 or Stage 2, that stage's files and gameplay rules are frozen. Do not modify accepted-stage files, shared logic they depend on, or their data without explicit permission. New content must be isolated behind new files/resources. Any unavoidable major shared-system change requires approval before implementation.
+
+## Current limitations
+- Placeholder code-drawn character and enemy art.
+- Placeholder procedural backgrounds and platforms.
+- No final animation, sound, cinematic intro, boss signature-move animation, or full skill wheel yet.
+- The two awarded skills are recorded in progression, but dedicated skill activation is not implemented in this first logic skeleton.
+- No Godot compile or device test has been performed yet.
