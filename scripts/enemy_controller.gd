@@ -15,7 +15,6 @@ var hurt_flash: float = 0.0
 var target: Node2D
 var boss_name: String = "Forest Guardian"
 var boss_attack_interval: float = 1.35
-var stage_number_placeholder: bool = false
 
 func setup(boss: bool, stage_number: int, hero: Node2D) -> void:
     is_boss = boss
