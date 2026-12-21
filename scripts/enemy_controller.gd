@@ -15,9 +15,9 @@ var hurt_flash: float = 0.0
 var target: Node2D
 var boss_name: String = "Forest Guardian"
 var boss_attack_interval: float = 1.35
-var animation_time: float = 0.0
 var attack_pose: float = 0.0
 var facing: int = -1
+var animated_sprite: AnimatedSprite2D
 
 func setup(boss: bool, stage_number: int, hero: Node2D) -> void:
     is_boss = boss
@@ -35,9 +35,37 @@ func setup(boss: bool, stage_number: int, hero: Node2D) -> void:
         damage = 6.0 if stage_number == 1 else 7.0
         move_speed = 85.0 if stage_number == 1 else 105.0
     hp = max_hp
+    _create_animated_sprite()
+
+func _create_animated_sprite() -> void:
+    var atlas_path := "res://assets/sprites/boss_atlas.svg" if is_boss else "res://assets/sprites/enemy_atlas.svg"
+    var atlas := load(atlas_path) as Texture2D
+    var frames := SpriteFrames.new()
+    frames.add_animation("idle")
+    frames.set_animation_speed("idle", 3.0)
+    frames.set_animation_loop("idle", true)
+    frames.add_animation("walk")
+    frames.set_animation_speed("walk", 9.0)
+    frames.set_animation_loop("walk", true)
+    frames.add_animation("attack")
+    frames.set_animation_speed("attack", 12.0)
+    frames.set_animation_loop("attack", false)
+    for frame_index in range(4):
+        var frame := AtlasTexture.new()
+        frame.atlas = atlas
+        frame.region = Rect2(frame_index * 128, 0, 128, 128)
+        var animation_name := "idle" if frame_index == 0 else "walk" if frame_index <= 2 else "attack"
+        frames.add_frame(animation_name, frame)
+    animated_sprite = AnimatedSprite2D.new()
+    animated_sprite.name = "EnemySprite"
+    animated_sprite.sprite_frames = frames
+    animated_sprite.position = Vector2(0, -72 if is_boss else -54)
+    animated_sprite.scale = Vector2(1.25, 1.25) if is_boss else Vector2(0.9, 0.9)
+    animated_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+    add_child(animated_sprite)
+    animated_sprite.play("idle")
 
 func _physics_process(delta: float) -> void:
-    animation_time += delta
     if not is_on_floor():
         velocity.y += GRAVITY * delta
     attack_timer = maxf(0.0, attack_timer - delta)
@@ -57,7 +85,17 @@ func _physics_process(delta: float) -> void:
                 if target.has_method("receive_hit"):
                     target.receive_hit(damage)
     move_and_slide()
+    _update_animation()
     queue_redraw()
+
+func _update_animation() -> void:
+    if not is_instance_valid(animated_sprite):
+        return
+    animated_sprite.flip_h = facing < 0
+    animated_sprite.modulate = Color(1.0, 0.78, 0.72, 1.0) if hurt_flash > 0.0 else Color.WHITE
+    var next_animation := "attack" if attack_pose > 0.0 else "walk" if absf(velocity.x) > 12.0 else "idle"
+    if animated_sprite.animation != next_animation:
+        animated_sprite.play(next_animation)
 
 func take_hit(amount: float) -> void:
     hp = maxf(0.0, hp - amount)
@@ -68,40 +106,8 @@ func take_hit(amount: float) -> void:
     queue_redraw()
 
 func _draw() -> void:
-    var body_color := Color("#a44c35") if is_boss else Color("#6f7650")
-    var trim_color := Color("#e0b56c") if is_boss else Color("#b7a06a")
-    if hurt_flash > 0.0:
-        body_color = Color("#fff0c4")
-    var width := 48.0 if is_boss else 30.0
-    var height := 66.0 if is_boss else 43.0
-    var moving := absf(velocity.x) > 12.0
-    var phase := animation_time * (7.0 if moving else 2.0)
-    var bob := absf(sin(phase)) * 2.0 if moving else sin(phase) * 1.0
-    var stride := sin(phase) * (10.0 if is_boss else 7.0) if moving else 0.0
+    var width := 56.0 if is_boss else 34.0
+    var height := 84.0 if is_boss else 62.0
     draw_circle(Vector2(0, -1), width * 0.42, Color(0.02, 0.03, 0.04, 0.30))
-    # Legs with a heavier, wider stance for bosses.
-    var leg_spread := 10.0 if is_boss else 6.0
-    draw_line(Vector2(-leg_spread * 0.45, -height * 0.42 + bob), Vector2(-leg_spread - stride, -4), body_color.darkened(0.18), 9.0 if is_boss else 6.0)
-    draw_line(Vector2(leg_spread * 0.45, -height * 0.42 + bob), Vector2(leg_spread + stride, -4), body_color.darkened(0.18), 9.0 if is_boss else 6.0)
-    # Torso, shoulder guards and waist sash.
-    draw_rect(Rect2(-width * 0.5, -height + 12 + bob, width, height - 22), body_color)
-    draw_rect(Rect2(-width * 0.5 - 3, -height + 16 + bob, width + 6, 9 if is_boss else 5), trim_color)
-    draw_line(Vector2(-width * 0.5, -height * 0.42 + bob), Vector2(width * 0.5, -height * 0.42 + bob), Color("#342d29"), 5.0)
-    # Guarding or striking arms.
-    var arm_y := -height * 0.62 + bob
-    var reach := 17.0 if is_boss else 12.0
-    var strike := attack_pose > 0.0
-    var front_end := Vector2(float(facing) * (reach + (22.0 if strike else 0.0)), arm_y + (5.0 if strike else 12.0))
-    draw_line(Vector2(-float(facing) * width * 0.32, arm_y), Vector2(-float(facing) * (width * 0.5 + 5.0), arm_y + 18.0 + stride * 0.2), body_color, 8.0 if is_boss else 6.0)
-    draw_line(Vector2(float(facing) * width * 0.32, arm_y), front_end, body_color.lightened(0.12), 9.0 if is_boss else 7.0)
-    draw_circle(front_end, 5.0 if is_boss else 3.5, trim_color)
-    # Head and eyes.
-    draw_rect(Rect2(-width * 0.30, -height - 7 + bob, width * 0.60, 17), body_color.lightened(0.12))
-    draw_rect(Rect2(-width * 0.24, -height - 1 + bob, 5, 4), Color("#fff0c4"))
-    draw_rect(Rect2(width * 0.08, -height - 1 + bob, 5, 4), Color("#fff0c4"))
-    if is_boss:
-        draw_colored_polygon(PackedVector2Array([Vector2(-15, -height - 7 + bob), Vector2(-9, -height - 19 + bob), Vector2(-3, -height - 7 + bob)]), trim_color)
-        draw_colored_polygon(PackedVector2Array([Vector2(3, -height - 7 + bob), Vector2(9, -height - 19 + bob), Vector2(15, -height - 7 + bob)]), trim_color)
-    # Health bar remains stable and readable above each enemy.
     draw_rect(Rect2(-width * 0.5 - 3, -height - 29, width + 6, 6), Color("#20252a"))
     draw_rect(Rect2(-width * 0.5 - 3, -height - 29, (width + 6) * (hp / max_hp), 6), Color("#dc4d42"))
