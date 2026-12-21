@@ -1,0 +1,21 @@
+# Godot generated data
+.godot/
+.import/
+.export/
+
+# Build outputs
+build/
+dist/
+*.apk
+*.aab
+*.keystore
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Temporary exports and logs
+*.tmp
+*.log
