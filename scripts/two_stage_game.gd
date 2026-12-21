@@ -35,7 +35,7 @@ func _process(_delta: float) -> void:
     if is_instance_valid(hero) and not stage_complete and not game_over:
         if GameState.health <= 0.0:
             _show_game_over()
-        elif not boss_spawned and hero.global_position.x > 1450.0:
+        elif not boss_spawned and hero.global_position.x > 1450.0 and _regular_enemies_cleared():
             _spawn_boss()
     if Input.is_action_just_pressed("medicine") and not stage_complete and not game_over:
         _use_medicine()
@@ -176,6 +176,12 @@ func _spawn_coin(x: float, y: float) -> void:
     coin_shape.shape = circle
     coin.add_child(coin_shape)
     world_root.add_child(coin)
+
+func _regular_enemies_cleared() -> bool:
+    for enemy in enemies:
+        if is_instance_valid(enemy) and not enemy.is_boss:
+            return false
+    return true
 
 func _spawn_boss() -> void:
     _spawn_enemy(2210.0, true)
