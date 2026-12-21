@@ -45,12 +45,20 @@ jobs:
         run: |
           set -o pipefail
           "$GODOT_BIN" --headless --editor --path . --quit --verbose 2>&1 | tee godot-import.log
+          if grep -Eqi "SCRIPT ERROR:|Parse Error:|Failed to load script|ERROR:" godot-import.log; then
+            echo "Godot import reported script/resource errors."
+            exit 1
+          fi
 
       - name: Launch game headlessly
         shell: bash
         run: |
           set -o pipefail
           "$GODOT_BIN" --headless --path . --quit-after 180 2>&1 | tee godot-run.log
+          if grep -Eqi "SCRIPT ERROR:|Parse Error:|Failed to load script|ERROR:" godot-run.log; then
+            echo "Godot runtime reported script/resource errors."
+            exit 1
+          fi
 
       - name: Upload validation logs
         if: always()
