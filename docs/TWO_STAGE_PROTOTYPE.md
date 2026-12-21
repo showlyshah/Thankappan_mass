@@ -47,10 +47,17 @@ Touch:
 ## Acceptance boundary
 This prototype is not yet user-accepted. Once the user accepts Stage 1 or Stage 2, that stage's files and gameplay rules are frozen. Do not modify accepted-stage files, shared logic they depend on, or their data without explicit permission. New content must be isolated behind new files/resources. Any unavoidable major shared-system change requires approval before implementation.
 
-## Current limitations
-- Original vector-painted 2D sprite atlases now drive frame-based hero idle, run, jump, attack, guard and hurt animations; regular enemies and bosses have separate animated atlases.
-- Stage 1 and Stage 2 now use individually illustrated far, middle and foreground SVG layers with camera-driven parallax; crystal motes, monsoon rain and drifting mist remain animated overlays.
-- These are original prototype art assets, not yet the final hand-polished sprite sheets, cinematic sequences, sound or boss signature-move cinematics.
+## Visual overhaul — current prototype pass
+- Replaced the rejected flat SVG placeholder art with a richer illustrated visual pass: deep crystal-cavern palette, luminous crystal formations, layered rock silhouettes, cliff ranges, waterfall treatment, foreground foliage and atmospheric depth.
+- Stage 1 and Stage 2 each have independent far, middle and foreground art layers with camera-driven parallax. Crystal motes, monsoon rain and drifting mist remain animated overlays.
+- Rebuilt hero, enemy and boss atlases with stronger silhouettes, clothing folds, face details, highlights and distinct color identities.
+- Added secondary motion to the hero (run bob, airborne tilt, attack anticipation) and enemies/bosses (breathing, locomotion bob and attack lunge).
+- Updated the mobile HUD panel and round action controls with separate attack, guard, skill and medicine color identities.
+- The previous rejected art files are preserved in `unused code / repair code/rejected-vector-art/` with a README explaining why they were retired.
+
+## Remaining visual production work
+- This is a source-level visual upgrade, not yet the final production art set. The reference picture represents the target quality; this pass is a step toward it, not a claim of exact parity.
+- Dedicated hand-drawn frame-by-frame hero combat sequences, individual enemy/boss animation sets, cinematic transitions, particles, sound and physical-device visual QA remain outstanding.
 - The first two boss techniques are recorded in progression. A manual skill button is available after the first technique is learned; both techniques currently share the same prototype damage/cooldown behavior.
 - Godot import/runtime validation and physical-device testing are required for this art pass.
 
