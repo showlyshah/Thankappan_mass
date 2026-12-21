@@ -71,3 +71,5 @@ jobs:
             godot-run.log
           if-no-files-found: warn
           retention-days: 14
+
+# 3D prototype validation pipeline.
