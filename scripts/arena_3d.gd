@@ -593,7 +593,7 @@ func _tree(pos: Vector3, scale_value: float) -> void:
     trunk.rotation_degrees.z = randf_range(-5, 5)
     for i in range(4):
         var crown_pos := pos + Vector3(randf_range(-0.8, 0.8), (3.6 + i * 0.48) * scale_value, randf_range(-0.5, 0.5))
-        var crown_color := [Color("244b39"), Color("315b40"), Color("3c6846"), Color("496f49")][i]
+        var crown_color: Color = [Color("244b39"), Color("315b40"), Color("3c6846"), Color("496f49")][i]
         var crown := _sphere(self, crown_pos, (1.55 - i * 0.12) * scale_value, crown_color, "Jungle canopy")
         crown.scale = Vector3(1.25, 0.72, 1.0)
     for v in range(2):
