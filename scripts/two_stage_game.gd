@@ -217,7 +217,7 @@ func _hit_enemies(damage: float, boss_range: float, normal_range: float) -> void
     for enemy in enemies.duplicate():
         if not is_instance_valid(enemy):
             continue
-        var delta_x := enemy.global_position.x - hero.global_position.x
+        var delta_x: float = enemy.global_position.x - hero.global_position.x
         var range_limit := boss_range if enemy.is_boss else normal_range
         var in_front := signf(delta_x) == float(hero.facing)
         if absf(delta_x) <= range_limit and in_front and absf(enemy.global_position.y - hero.global_position.y) < 100.0:
