@@ -21,7 +21,11 @@ A deliberately small playable skeleton for user testing before content expansion
 - Hero base Karate hit: 10 damage.
 - Basic enemy health: 30 in Stage 1, 38 in Stage 2.
 - Boss health: 120 in Stage 1, 145 in Stage 2.
-- Boss contact attack damage: 11; basic enemy damage: 6 or 7.\n- Basic attack deals 10 damage; the first learned special technique deals 16 damage with a 2.8-second cooldown.\n- Boss appears after the regular enemies are defeated and the hero reaches the arena approach.
+- Boss contact attack damage: 11; basic enemy damage: 6 or 7.
+- Basic attack deals 10 damage; the first learned special technique deals 16 damage with a 2.8-second cooldown.
+- Boss appears after the regular enemies are defeated and the hero reaches the arena approach.
+- Basic attack deals 10 damage; the first learned special technique deals 16 damage with a 2.8-second cooldown.
+- Boss appears after the regular enemies are defeated and the hero reaches the arena approach.
 - Blocking reduces incoming damage to 25% while held.
 - Medicine restores 1% max health in Stage 1 and 2% in Stage 2; carried medicine is limited.
 - Each defeated basic enemy awards 5 coins; boss awards 10.
@@ -34,6 +38,7 @@ Keyboard:
 - Jump: Space, W or Up
 - Attack: J or Z
 - Block: K or X
+- Special technique: L (unlocks after Stage 1 boss)
 - Medicine: H
 
 Touch:
