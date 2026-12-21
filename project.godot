@@ -5,9 +5,9 @@ config_version=5
 
 [application]
 config/name="Thankappan the Unbeatable"
-config/description="A Kerala-inspired 2D Karate platformer."
+config/description="A Kerala-inspired 3D Karate action platformer."
 config/version="0.1.0-prototype"
-run/main_scene="res://scenes/two_stage_game.tscn"
+run/main_scene="res://scenes/arena_3d.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 
 [autoload]
@@ -18,7 +18,7 @@ window/size/viewport_width=1280
 window/size/viewport_height=720
 window/size/window_width_override=1280
 window/size/window_height_override=720
-window/stretch/mode="canvas_items"
+window/stretch/mode="viewport"
 window/handheld/orientation=0
 
 [rendering]
