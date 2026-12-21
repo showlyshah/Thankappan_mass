@@ -36,12 +36,22 @@ var boss_attack_cd := 1.5
 var enemy_attack_cds: Dictionary = {}
 
 func _ready() -> void:
+    _setup_input()
     _build_world()
     _build_hero()
     _build_encounter()
     _build_camera()
     _build_hud()
     _say("THE WESTERN GHATS  •  STAGE 01", 3.5)
+
+func _setup_input() -> void:
+    var bindings := {"move_forward": KEY_W, "move_back": KEY_S, "block": KEY_K, "skill": KEY_L}
+    for action in bindings:
+        if not InputMap.has_action(action):
+            InputMap.add_action(action)
+        var event := InputEventKey.new()
+        event.physical_keycode = bindings[action]
+        InputMap.action_add_event(action, event)
 
 func _process(delta: float) -> void:
     attack_cd = maxf(0.0, attack_cd - delta)
@@ -441,7 +451,7 @@ func _make_touch_controls(root: Control) -> void:
     var jump := _ui_button(root, "JUMP", Vector2(-292, -180), Vector2(82, 68), Control.PRESET_BOTTOM_RIGHT)
     jump.button_down.connect(func(): touch_flags.jump = true)
 
-func _ui_button(root: Control, caption: String, offset: Vector2, dimensions: Vector2, preset: Control.LayoutPreset) -> Button:
+func _ui_button(root: Control, caption: String, offset: Vector2, dimensions: Vector2, preset: int) -> Button:
     var b := Button.new()
     b.text = caption
     b.set_anchors_preset(preset)
@@ -551,8 +561,7 @@ func _limb(parent: Node3D, start: Vector3, finish: Vector3, radius: float, color
     mesh_node.mesh = mesh
     mesh_node.material_override = _mat(color)
     mesh_node.position = Vector3.ZERO
-    mesh_node.look_at(finish - pivot.position, Vector3.UP)
-    mesh_node.rotate_object_local(Vector3.RIGHT, PI * 0.5)
+    mesh_node.rotation.x = PI * 0.5
     pivot.add_child(mesh_node)
     return pivot
 
