@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - dev/two-stage-prototype
+      - dev/3d-prototype
   workflow_dispatch:
 
 permissions:
@@ -11,14 +12,14 @@ permissions:
 
 jobs:
   validate:
-    name: Import and launch two-stage prototype
+    name: Import and launch 3D vertical slice
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - name: Check out isolated prototype branch
         uses: actions/checkout@v4
         with:
-          ref: dev/two-stage-prototype
+          ref: dev/3d-prototype
 
       - name: Install tools
         run: |
