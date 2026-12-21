@@ -20,7 +20,7 @@ A deliberately small playable skeleton for user testing before content expansion
 - Hero baseline health: 100.
 - Hero base Karate hit: 10 damage.
 - Basic enemy health: 30 in Stage 1, 38 in Stage 2.
-- Boss health: 120 in Stage 1, 145 in Stage 2.
+- Boss health: 120 in Stage 1, 119 in Stage 2 (matching the approved early-game progression). Stage 2 boss attacks more frequently to create a different challenge.
 - Boss contact attack damage: 11; basic enemy damage: 6 or 7.
 - Basic attack deals 10 damage; the first learned special technique deals 16 damage with a 2.8-second cooldown.
 - Boss appears after the regular enemies are defeated and the hero reaches the arena approach.
