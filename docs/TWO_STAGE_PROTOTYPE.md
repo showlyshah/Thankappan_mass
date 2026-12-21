@@ -42,7 +42,7 @@ Keyboard:
 - Medicine: H
 
 Touch:
-- On-screen left/right, jump, hit, guard and medicine buttons.
+- Enlarged on-screen left/right (104×112), jump/hit (112×112), guard/skill (112×100) and separated medicine (92×88) touch targets with higher-contrast pressed states.
 
 ## Acceptance boundary
 This prototype is not yet user-accepted. Once the user accepts Stage 1 or Stage 2, that stage's files and gameplay rules are frozen. Do not modify accepted-stage files, shared logic they depend on, or their data without explicit permission. New content must be isolated behind new files/resources. Any unavoidable major shared-system change requires approval before implementation.
