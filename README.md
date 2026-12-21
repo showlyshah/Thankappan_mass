@@ -1,6 +1,6 @@
 # Thankappan the Unbeatable
 
-An offline, single-player Android 2D platformer built with Godot 4.
+An offline, single-player Android action platformer built with Godot 4.\n\nThe active experimental branch `dev/3d-prototype` contains a separate third-person 3D vertical slice. The original 2D implementation remains preserved on `dev/two-stage-prototype` and is not overwritten by the 3D experiment.
 
 **Official tagline:** "nammal madakki kuthiya.... moneeee...."
 
