@@ -112,3 +112,5 @@ jobs:
             godot-android-export.log
           if-no-files-found: warn
           retention-days: 14
+
+# 3D prototype Android build pipeline.
