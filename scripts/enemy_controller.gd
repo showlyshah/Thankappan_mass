@@ -78,7 +78,7 @@ func _draw() -> void:
     var phase := animation_time * (7.0 if moving else 2.0)
     var bob := absf(sin(phase)) * 2.0 if moving else sin(phase) * 1.0
     var stride := sin(phase) * (10.0 if is_boss else 7.0) if moving else 0.0
-    draw_ellipse(Vector2(0, -1), Vector2(width * 0.55, 4), Color(0.02, 0.03, 0.04, 0.30))
+    draw_circle(Vector2(0, -1), width * 0.42, Color(0.02, 0.03, 0.04, 0.30))
     # Legs with a heavier, wider stance for bosses.
     var leg_spread := 10.0 if is_boss else 6.0
     draw_line(Vector2(-leg_spread * 0.45, -height * 0.42 + bob), Vector2(-leg_spread - stride, -4), body_color.darkened(0.18), 9.0 if is_boss else 6.0)
