@@ -25,4 +25,7 @@ An offline, single-player Android action platformer built with Godot 4.\n\nThe a
 
 ## Current status
 
-Repository bootstrap only. No playable game code has been committed yet.
+- `dev/two-stage-prototype`: preserved 2D prototype.
+- `dev/3d-prototype`: experimental third-person 3D vertical slice with procedural jungle scenery, player movement, combat, enemies, a boss encounter and mobile touch controls.
+- 3D characters currently use procedural placeholder geometry and procedural motion; production-quality rigged character models, authored animation clips, audio, effects polish and device performance tuning remain future work.
+- Automated Godot validation and Android export are being run on the 3D branch before an APK is offered.
