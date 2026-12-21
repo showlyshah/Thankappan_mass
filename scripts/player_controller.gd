@@ -76,7 +76,6 @@ func _physics_process(delta: float) -> void:
     if Input.is_action_just_pressed("skill") and skill_cooldown <= 0.0 and not GameState.unlocked_techniques.is_empty():
         skill_cooldown = SKILL_COOLDOWN
         attack_flash = 0.32
-        attack_requested.emit()
         skill_requested.emit()
     attack_cooldown = maxf(0.0, attack_cooldown - delta)
     skill_cooldown = maxf(0.0, skill_cooldown - delta)
