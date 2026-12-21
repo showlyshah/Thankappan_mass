@@ -79,7 +79,7 @@ func _draw() -> void:
 
     # Ground shadow and animated feet.
     draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 1.0))
-    draw_ellipse(Vector2(0, -1), Vector2(20, 4), Color(0.02, 0.03, 0.04, 0.30))
+    draw_circle(Vector2(0, -1), 13.0, Color(0.02, 0.03, 0.04, 0.30))
     var rear_leg_x := -5.0 - stride * 0.55 if moving else -7.0
     var front_leg_x := 5.0 + stride * 0.55 if moving else 7.0
     if jump_pose:
