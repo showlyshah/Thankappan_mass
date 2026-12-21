@@ -2,18 +2,21 @@ extends CharacterBody2D
 class_name PrototypeHero
 
 signal attack_requested
+signal skill_requested
 signal health_changed
 
 const GRAVITY := 1200.0
 const MOVE_SPEED := 300.0
 const JUMP_SPEED := -520.0
 const ATTACK_COOLDOWN := 0.38
+const SKILL_COOLDOWN := 2.8
 const BLOCK_DAMAGE_FACTOR := 0.25
 
 var facing: int = 1
 var attack_cooldown: float = 0.0
 var hurt_cooldown: float = 0.0
 var attack_flash: float = 0.0
+var skill_cooldown: float = 0.0
 
 func _physics_process(delta: float) -> void:
     if not is_on_floor():
@@ -28,7 +31,11 @@ func _physics_process(delta: float) -> void:
         attack_cooldown = ATTACK_COOLDOWN
         attack_flash = 0.16
         attack_requested.emit()
+    if Input.is_action_just_pressed("skill") and skill_cooldown <= 0.0 and not GameState.unlocked_techniques.is_empty():
+        skill_cooldown = SKILL_COOLDOWN
+        skill_requested.emit()
     attack_cooldown = maxf(0.0, attack_cooldown - delta)
+    skill_cooldown = maxf(0.0, skill_cooldown - delta)
     hurt_cooldown = maxf(0.0, hurt_cooldown - delta)
     attack_flash = maxf(0.0, attack_flash - delta)
     move_and_slide()
