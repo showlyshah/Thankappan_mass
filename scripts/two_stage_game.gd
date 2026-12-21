@@ -20,6 +20,7 @@ var stage_complete := false
 var game_over := false
 var boss_spawned := false
 var stage_number := 1
+var environment_time := 0.0
 
 func _ready() -> void:
     _ensure_input_actions()
@@ -32,7 +33,9 @@ func _ready() -> void:
     GameState.stats_changed.connect(_refresh_hud)
     _refresh_hud()
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+    environment_time += delta
+    queue_redraw()
     if is_instance_valid(hero) and not stage_complete and not game_over:
         if GameState.health <= 0.0:
             _show_game_over()
@@ -264,20 +267,43 @@ func _build_hud() -> void:
     action_message.position = Vector2(410, 24)
     action_message.add_theme_font_size_override("font_size", 22)
     hud.add_child(action_message)
-    _add_action_button("◀", "move_left", Vector2(20, 590), Vector2(76, 76))
-    _add_action_button("▶", "move_right", Vector2(104, 590), Vector2(76, 76))
-    _add_action_button("JUMP", "jump", Vector2(1000, 590), Vector2(90, 76))
-    _add_action_button("HIT", "attack", Vector2(1100, 590), Vector2(90, 76))
-    _add_action_button("SKILL", "skill", Vector2(1180, 500), Vector2(90, 66))
-    _add_action_button("GUARD", "block", Vector2(1080, 500), Vector2(90, 66))
-    _add_action_button("MED", "medicine", Vector2(980, 500), Vector2(90, 66), true)
+    # Larger, separated touch targets: movement on the left; combat cluster on the right.
+    _add_action_button("◀", "move_left", Vector2(28, 570), Vector2(104, 112))
+    _add_action_button("▶", "move_right", Vector2(148, 570), Vector2(104, 112))
+    _add_action_button("MED", "medicine", Vector2(820, 582), Vector2(92, 88), true)
+    _add_action_button("GUARD", "block", Vector2(930, 454), Vector2(112, 100))
+    _add_action_button("SKILL", "skill", Vector2(1050, 454), Vector2(112, 100))
+    _add_action_button("JUMP", "jump", Vector2(930, 574), Vector2(112, 112))
+    _add_action_button("HIT", "attack", Vector2(1050, 574), Vector2(112, 112))
+
+func _make_touch_style(fill: Color, outline: Color) -> StyleBoxFlat:
+    var style := StyleBoxFlat.new()
+    style.bg_color = fill
+    style.border_color = outline
+    style.set_border_width_all(3)
+    style.set_corner_radius_all(18)
+    style.content_margin_left = 5.0
+    style.content_margin_right = 5.0
+    style.content_margin_top = 5.0
+    style.content_margin_bottom = 5.0
+    return style
 
 func _add_action_button(caption: String, action: String, at: Vector2, size: Vector2, just_pressed: bool = false) -> void:
     var button := Button.new()
     button.text = caption
     button.position = at
     button.size = size
-    button.add_theme_font_size_override("font_size", 16)
+    button.custom_minimum_size = size
+    button.focus_mode = Control.FOCUS_NONE
+    button.add_theme_font_size_override("font_size", 21 if size.x >= 100.0 else 18)
+    button.add_theme_color_override("font_color", Color("#fff5df"))
+    button.add_theme_color_override("font_hover_color", Color("#ffffff"))
+    button.add_theme_color_override("font_pressed_color", Color("#ffe1a1"))
+    button.add_theme_color_override("font_outline_color", Color("#17232b"))
+    button.add_theme_constant_override("outline_size", 2)
+    button.add_theme_stylebox_override("normal", _make_touch_style(Color(0.08, 0.14, 0.19, 0.86), Color(0.55, 0.72, 0.78, 0.92)))
+    button.add_theme_stylebox_override("hover", _make_touch_style(Color(0.12, 0.23, 0.29, 0.94), Color(0.82, 0.89, 0.83, 1.0)))
+    button.add_theme_stylebox_override("pressed", _make_touch_style(Color(0.56, 0.27, 0.16, 0.98), Color(1.0, 0.78, 0.42, 1.0)))
     hud.add_child(button)
     if just_pressed:
         button.pressed.connect(_use_medicine)
@@ -342,7 +368,8 @@ func _add_overlay_button(caption: String, callback: Callable) -> void:
 
 func _draw() -> void:
     if stage_number == 1:
-        draw_rect(Rect2(0, 0, WORLD_WIDTH, 620), Color("#1b4140"))
+        # Crystal Cavern: slow bioluminescent pulses and drifting mineral dust.
+        draw_rect(Rect2(0, 0, WORLD_WIDTH, 620), Color("#142f35"))
         for i in range(9):
             var x := float(i) * 330.0
             var peak := 170.0 + float((i * 43) % 120)
@@ -351,8 +378,23 @@ func _draw() -> void:
             ]), Color("#315b4b"))
         draw_rect(Rect2(0, 580, WORLD_WIDTH, 80), Color("#365b3d"))
         for i in range(12):
-            draw_circle(Vector2(160 + i * 210, 260 + float((i * 31) % 120)), 8.0, Color("#72c7c0"))
+            var crystal_x := 160.0 + float(i) * 210.0
+            var crystal_y := 260.0 + float((i * 31) % 120)
+            var pulse := 0.5 + 0.5 * sin(environment_time * 1.8 + float(i) * 0.8)
+            draw_circle(Vector2(crystal_x, crystal_y), 15.0 + pulse * 7.0, Color(0.18, 0.78, 0.76, 0.08 + pulse * 0.10))
+            draw_colored_polygon(PackedVector2Array([
+                Vector2(crystal_x, crystal_y - 13.0 - pulse * 3.0),
+                Vector2(crystal_x + 7.0, crystal_y),
+                Vector2(crystal_x, crystal_y + 13.0 + pulse * 3.0),
+                Vector2(crystal_x - 7.0, crystal_y)
+            ]), Color(0.42, 0.88, 0.84, 0.45 + pulse * 0.45))
+        for i in range(34):
+            var mote_x := fposmod(float(i) * 137.0 + environment_time * (12.0 + float(i % 4) * 3.0), WORLD_WIDTH)
+            var mote_y := 110.0 + float((i * 71) % 420) + sin(environment_time * 1.3 + float(i)) * 12.0
+            var mote_alpha := 0.25 + 0.35 * (0.5 + 0.5 * sin(environment_time * 2.0 + float(i)))
+            draw_circle(Vector2(mote_x, mote_y), 2.0 + float(i % 3) * 0.5, Color(0.62, 0.94, 0.82, mote_alpha))
     else:
+        # Monsoon Cliffs: animated rainfall, moving mist and waterfall ribbons.
         draw_rect(Rect2(0, 0, WORLD_WIDTH, 620), Color("#243c4b"))
         for i in range(8):
             var x := float(i) * 360.0
@@ -362,4 +404,17 @@ func _draw() -> void:
             ]), Color("#385e69"))
         draw_rect(Rect2(0, 580, WORLD_WIDTH, 80), Color("#31505a"))
         for i in range(10):
-            draw_line(Vector2(i * 280, 0), Vector2(i * 280 + 90, 620), Color("#547b86"), 3.0)
+            var cliff_x := float(i) * 280.0
+            draw_line(Vector2(cliff_x, 0), Vector2(cliff_x + 90, 620), Color("#547b86"), 3.0)
+        for i in range(72):
+            var rain_x := fposmod(float(i) * 97.0 + environment_time * (180.0 + float(i % 5) * 24.0), WORLD_WIDTH)
+            var rain_y := fposmod(float(i) * 71.0 + environment_time * (360.0 + float(i % 3) * 38.0), 660.0)
+            draw_line(Vector2(rain_x, rain_y), Vector2(rain_x - 11.0, rain_y + 24.0), Color(0.62, 0.82, 0.91, 0.26 + float(i % 3) * 0.08), 1.5)
+        for i in range(7):
+            var mist_x := fposmod(float(i) * 410.0 + environment_time * (16.0 + float(i % 2) * 9.0), WORLD_WIDTH + 260.0) - 130.0
+            var mist_y := 330.0 + float((i * 47) % 180) + sin(environment_time * 0.55 + float(i)) * 9.0
+            draw_circle(Vector2(mist_x, mist_y), 48.0 + float(i % 3) * 12.0, Color(0.72, 0.86, 0.90, 0.035))
+        for i in range(5):
+            var stream_x := 210.0 + float(i) * 510.0
+            var wave := sin(environment_time * 2.4 + float(i)) * 4.0
+            draw_line(Vector2(stream_x + wave, 160), Vector2(stream_x - wave, 530), Color(0.45, 0.78, 0.86, 0.35), 5.0)
