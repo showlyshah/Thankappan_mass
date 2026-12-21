@@ -48,11 +48,11 @@ Touch:
 This prototype is not yet user-accepted. Once the user accepts Stage 1 or Stage 2, that stage's files and gameplay rules are frozen. Do not modify accepted-stage files, shared logic they depend on, or their data without explicit permission. New content must be isolated behind new files/resources. Any unavoidable major shared-system change requires approval before implementation.
 
 ## Current limitations
-- Placeholder code-drawn character and enemy art.
-- Placeholder procedural backgrounds and platforms.
-- No final animation, sound, cinematic intro, boss signature-move animation, or full skill wheel yet.
+- Original vector-painted 2D sprite atlases now drive frame-based hero idle, run, jump, attack, guard and hurt animations; regular enemies and bosses have separate animated atlases.
+- Stage 1 and Stage 2 now use individually illustrated far, middle and foreground SVG layers with camera-driven parallax; crystal motes, monsoon rain and drifting mist remain animated overlays.
+- These are original prototype art assets, not yet the final hand-polished sprite sheets, cinematic sequences, sound or boss signature-move cinematics.
 - The first two boss techniques are recorded in progression. A manual skill button is available after the first technique is learned; both techniques currently share the same prototype damage/cooldown behavior.
-- No Godot compile or device test has been performed yet.
+- Godot import/runtime validation and physical-device testing are required for this art pass.
 
 ## First playtest checklist
 Please test these independently and report the stage, action and what happened:
