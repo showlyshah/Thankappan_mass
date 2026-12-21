@@ -7,7 +7,7 @@ signal health_changed
 
 const GRAVITY := 1200.0
 const MOVE_SPEED := 300.0
-const JUMP_SPEED := -520.0
+const JUMP_SPEED := -620.0
 const ATTACK_COOLDOWN := 0.38
 const SKILL_COOLDOWN := 2.8
 const BLOCK_DAMAGE_FACTOR := 0.25
