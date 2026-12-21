@@ -35,8 +35,8 @@ func _create_platform(at: Vector2, size: Vector2) -> void:
 
 func _draw() -> void:
     var view := get_viewport_rect().size
-    draw_rect(Rect2(Vector2.ZERO, view), Color("#142d35"))
-    draw_rect(Rect2(0, 0, view.x, view.y * 0.62), Color("#244b4b"))
+    draw_rect(Rect2(Vector2.ZERO, Vector2(WORLD_WIDTH, view.y)), Color("#142d35"))
+    draw_rect(Rect2(0, 0, WORLD_WIDTH, view.y * 0.62), Color("#244b4b"))
     # Distant Western Ghats silhouettes.
     for i in range(6):
         var x := float(i) * 260.0 - 30.0
