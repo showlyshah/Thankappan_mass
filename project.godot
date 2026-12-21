@@ -5,6 +5,8 @@ config_version=5
 
 [application]
 config/name="Thankappan the Unbeatable"
+config/description="A Kerala-inspired 2D Karate platformer."
+config/version="0.1.0-prototype"
 run/main_scene="res://scenes/two_stage_game.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 
