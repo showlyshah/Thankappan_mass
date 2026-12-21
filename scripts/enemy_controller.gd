@@ -18,6 +18,7 @@ var boss_attack_interval: float = 1.35
 var attack_pose: float = 0.0
 var facing: int = -1
 var animated_sprite: AnimatedSprite2D
+var animation_clock: float = 0.0
 
 func setup(boss: bool, stage_number: int, hero: Node2D) -> void:
     is_boss = boss
@@ -66,6 +67,7 @@ func _create_animated_sprite() -> void:
     animated_sprite.play("idle")
 
 func _physics_process(delta: float) -> void:
+    animation_clock += delta
     if not is_on_floor():
         velocity.y += GRAVITY * delta
     attack_timer = maxf(0.0, attack_timer - delta)
@@ -93,7 +95,16 @@ func _update_animation() -> void:
         return
     animated_sprite.flip_h = facing < 0
     animated_sprite.modulate = Color(1.0, 0.78, 0.72, 1.0) if hurt_flash > 0.0 else Color.WHITE
-    var next_animation := "attack" if attack_pose > 0.0 else "walk" if absf(velocity.x) > 12.0 else "idle"
+    var moving := absf(velocity.x) > 12.0
+    var bob := absf(sin(animation_clock * 11.0)) * 3.2 if moving else sin(animation_clock * 2.8) * 1.6
+    animated_sprite.position.y = (-72.0 if is_boss else -54.0) + bob
+    animated_sprite.scale = (Vector2(1.25, 1.25) if is_boss else Vector2(0.9, 0.9))
+    if attack_pose > 0.0:
+        animated_sprite.scale.x *= 1.08
+        animated_sprite.position.x = float(facing) * (9.0 if is_boss else 5.0)
+    else:
+        animated_sprite.position.x = 0.0
+    var next_animation := "attack" if attack_pose > 0.0 else "walk" if moving else "idle"
     if animated_sprite.animation != next_animation:
         animated_sprite.play(next_animation)
 
