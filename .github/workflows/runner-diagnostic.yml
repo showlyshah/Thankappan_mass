@@ -1,0 +1,19 @@
+name: Runner connectivity diagnostic
+
+on:
+  push:
+    branches:
+      - dev/two-stage-prototype
+
+permissions:
+  contents: read
+
+jobs:
+  runner-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm GitHub-hosted runner starts
+        run: |
+          echo "Runner started successfully"
+          uname -a
+          date -u
