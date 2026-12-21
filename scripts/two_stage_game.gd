@@ -74,6 +74,8 @@ func _build_stage(number: int) -> void:
     GameState.begin_stage(stage_number)
 
     _create_platform(Vector2(WORLD_WIDTH * 0.5, FLOOR_Y + 35.0), Vector2(WORLD_WIDTH, 70.0))
+    _create_boundary(Vector2(-20, 300))
+    _create_boundary(Vector2(WORLD_WIDTH + 20, 300))
     if stage_number == 1:
         _create_platform(Vector2(540, 520), Vector2(220, 24))
         _create_platform(Vector2(900, 480), Vector2(220, 24))
@@ -108,6 +110,10 @@ func _build_stage(number: int) -> void:
     camera.position_smoothing_enabled = true
     camera.position_smoothing_speed = 5.0
     camera.enabled = true
+    camera.limit_left = 0
+    camera.limit_right = int(WORLD_WIDTH)
+    camera.limit_top = 0
+    camera.limit_bottom = 720
     hero.add_child(camera)
 
     if stage_number == 1:
@@ -147,6 +153,16 @@ func _create_platform(at: Vector2, size: Vector2) -> void:
     visual.color = Color("#426348") if stage_number == 1 else Color("#426c75")
     body.add_child(visual)
     world_root.add_child(body)
+
+func _create_boundary(at: Vector2) -> void:
+    var wall := StaticBody2D.new()
+    wall.position = at
+    var collision := CollisionShape2D.new()
+    var shape := RectangleShape2D.new()
+    shape.size = Vector2(40, 1200)
+    collision.shape = shape
+    wall.add_child(collision)
+    world_root.add_child(wall)
 
 func _spawn_enemy(x: float, boss: bool) -> void:
     var enemy: PrototypeEnemy = EnemyScript.new()
