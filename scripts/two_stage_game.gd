@@ -231,6 +231,11 @@ func _on_enemy_defeated(enemy: PrototypeEnemy) -> void:
         GameState.award_technique(technique)
         GameState.complete_current_stage()
         stage_complete = true
+        if is_instance_valid(hero):
+            hero.set_physics_process(false)
+        for remaining_enemy in enemies:
+            if is_instance_valid(remaining_enemy):
+                remaining_enemy.set_physics_process(false)
         if stage_number == 1:
             _show_message("Stage 1 clear! Skill learned: " + technique)
             _show_stage_end_buttons()
@@ -309,6 +314,11 @@ func _show_message(message: String) -> void:
 
 func _show_game_over() -> void:
     game_over = true
+    if is_instance_valid(hero):
+        hero.set_physics_process(false)
+    for enemy in enemies:
+        if is_instance_valid(enemy):
+            enemy.set_physics_process(false)
     _show_message("Thankappan needs a breather. Restart the stage.")
     _add_overlay_button("RETRY STAGE", func(): _build_stage(stage_number))
 
