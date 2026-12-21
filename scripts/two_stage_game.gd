@@ -166,6 +166,17 @@ func _spawn_enemy(x: float, boss: bool) -> void:
         boss_spawned = true
         _show_message(enemy.boss_name + " challenges you!")
 
+func _spawn_coin(x: float, y: float) -> void:
+    var coin := Area2D.new()
+    coin.set_script(load("res://scripts/coin_pickup.gd"))
+    coin.position = Vector2(x, y)
+    var coin_shape := CollisionShape2D.new()
+    var circle := CircleShape2D.new()
+    circle.radius = 15.0
+    coin_shape.shape = circle
+    coin.add_child(coin_shape)
+    world_root.add_child(coin)
+
 func _spawn_boss() -> void:
     _spawn_enemy(2210.0, true)
 
