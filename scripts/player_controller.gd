@@ -19,6 +19,7 @@ var attack_flash: float = 0.0
 var skill_cooldown: float = 0.0
 var hurt_flash: float = 0.0
 var animated_sprite: AnimatedSprite2D
+var animation_clock: float = 0.0
 
 func _ready() -> void:
     _create_animated_hero()
@@ -60,6 +61,7 @@ func _create_animated_hero() -> void:
     animated_sprite.play("idle")
 
 func _physics_process(delta: float) -> void:
+    animation_clock += delta
     var was_on_floor := is_on_floor()
     if not was_on_floor:
         velocity.y += GRAVITY * delta
@@ -90,6 +92,16 @@ func _update_animation(was_on_floor: bool, direction: float) -> void:
     if not is_instance_valid(animated_sprite):
         return
     animated_sprite.flip_h = facing < 0
+    var bob := sin(animation_clock * 8.0) * 2.2 if absf(velocity.x) > 12.0 and is_on_floor() else sin(animation_clock * 2.5) * 1.2
+    animated_sprite.position.y = -58.0 + bob
+    animated_sprite.scale = Vector2(0.96, 0.96)
+    if not is_on_floor():
+        animated_sprite.rotation = clampf(velocity.y / 1800.0, -0.18, 0.18)
+    elif attack_flash > 0.0:
+        animated_sprite.rotation = -0.08 * float(facing)
+        animated_sprite.scale = Vector2(1.04, 0.94)
+    else:
+        animated_sprite.rotation = 0.0
     if hurt_flash > 0.0:
         _play_animation("hurt")
         animated_sprite.modulate = Color(1.0, 0.82, 0.72, 1.0)
