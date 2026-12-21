@@ -14,16 +14,20 @@ var attack_timer: float = 0.0
 var hurt_flash: float = 0.0
 var target: Node2D
 var boss_name: String = "Forest Guardian"
+var boss_attack_interval: float = 1.35
+var stage_number_placeholder: bool = false
 
 func setup(boss: bool, stage_number: int, hero: Node2D) -> void:
     is_boss = boss
     target = hero
     if is_boss:
         boss_name = "Stone-Fist Karan" if stage_number == 1 else "Monsoon Warden"
-        max_hp = 120.0 if stage_number == 1 else 145.0
+        max_hp = 120.0 if stage_number == 1 else 119.0
         damage = 11.0
         move_speed = 75.0 if stage_number == 1 else 90.0
         attack_range = 88.0
+        attack_timer = 0.0
+        boss_attack_interval = 1.35 if stage_number == 1 else 1.15
     else:
         max_hp = 30.0 if stage_number == 1 else 38.0
         damage = 6.0 if stage_number == 1 else 7.0
@@ -42,7 +46,7 @@ func _physics_process(delta: float) -> void:
         else:
             velocity.x = 0.0
             if attack_timer <= 0.0:
-                attack_timer = 1.35 if is_boss else 1.8
+                attack_timer = boss_attack_interval if is_boss else 1.8
                 if target.has_method("receive_hit"):
                     target.receive_hit(damage)
     move_and_slide()
