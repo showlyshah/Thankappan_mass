@@ -53,3 +53,18 @@ This prototype is not yet user-accepted. Once the user accepts Stage 1 or Stage 
 - No final animation, sound, cinematic intro, boss signature-move animation, or full skill wheel yet.
 - The first two boss techniques are recorded in progression. A manual skill button is available after the first technique is learned; both techniques currently share the same prototype damage/cooldown behavior.
 - No Godot compile or device test has been performed yet.
+
+## First playtest checklist
+Please test these independently and report the stage, action and what happened:
+- [ ] Hero moves left/right and faces the correct direction.
+- [ ] Jump reaches the raised platforms; landing feels stable.
+- [ ] Attack hits enemies only when they are in front and close enough.
+- [ ] Guard reduces incoming damage.
+- [ ] Enemy health bars decrease and enemies are defeated.
+- [ ] Coins are collected by touching them and by defeating enemies.
+- [ ] Medicine consumes one dose and restores the displayed amount.
+- [ ] Stage 1 boss appears only after regular enemies are cleared.
+- [ ] Stage 1 boss awards Monsoon Breaker and unlocks Stage 2.
+- [ ] Special technique can be used in Stage 2 and observes its cooldown.
+- [ ] Stage 2 feels distinct and its boss awards Thunder Palm.
+- [ ] Retry and replay buttons work; coins and unlocked skills persist after restarting the app.
