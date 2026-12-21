@@ -8,7 +8,10 @@ config/name="Thankappan the Unbeatable"
 run/main_scene="res://scenes/two_stage_game.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 
-[autoload]\nGameState="*res://scripts/game_state.gd"\n\n[display]
+[autoload]
+GameState="*res://scripts/game_state.gd"
+
+[display]
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/size/window_width_override=1280
