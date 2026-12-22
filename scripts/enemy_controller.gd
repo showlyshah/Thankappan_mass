@@ -25,6 +25,8 @@ var leg_front: Node2D
 var leg_back: Node2D
 var shin_front: Node2D
 var shin_back: Node2D
+var forearm_front: Node2D
+var forearm_back: Node2D
 var body_color := Color("#42634d")
 var trim_color := Color("#b8a06a")
 
@@ -110,14 +112,14 @@ func _build_pixel_rig() -> void:
     arm_back = Node2D.new()
     arm_back.position = Vector2(-18,-4)
     rig.add_child(arm_back)
-    var elbow_back := _limb(arm_back,18,12,body_color.darkened(0.08),false)
-    elbow_back.position.y = 13
+    forearm_back = _limb(arm_back,18,12,body_color.darkened(0.08),false)
+    forearm_back.position.y = 13
     _block(arm_back,-8,26,17,9,Color("#a9684a"))
     arm_front = Node2D.new()
     arm_front.position = Vector2(18,-4)
     rig.add_child(arm_front)
-    var elbow_front := _limb(arm_front,18,12,body_color,false)
-    elbow_front.position.y = 13
+    forearm_front = _limb(arm_front,18,12,body_color,false)
+    forearm_front.position.y = 13
     _block(arm_front,-8,26,17,9,Color("#b97851"))
     _block(arm_front,-9,9,18,5,trim_color)
 
@@ -157,9 +159,13 @@ func _animate_rig() -> void:
     shin_back.rotation = maxf(0.0,swing)*0.58 if moving else 0.0
     arm_front.rotation = -swing*0.38 if moving else sin(animation_clock*2.5)*0.035
     arm_back.rotation = swing*0.38 if moving else -sin(animation_clock*2.5)*0.035
+    forearm_front.rotation = maxf(0.0,swing)*0.36 if moving else 0.0
+    forearm_back.rotation = maxf(0.0,-swing)*0.36 if moving else 0.0
     if attack_pose>0.0:
         arm_front.rotation = -1.6
         arm_back.rotation = 0.5
+        forearm_front.rotation = -0.45
+        forearm_back.rotation = 0.25
         leg_front.rotation = -0.18
     rig.position.y = (-70.0 if is_boss else -54.0) + (absf(sin(animation_clock*17.0))*2.5 if moving else sin(animation_clock*2.6)*0.8)
     rig.modulate = Color("#ffb5a8") if hurt_flash>0.0 else Color.WHITE
