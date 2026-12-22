@@ -408,8 +408,12 @@ func _build_background(number: int) -> void:
         var artwork := Sprite2D.new()
         artwork.texture = load("res://assets/backgrounds/" + prefix + "_" + layer_names[i] + ".svg")
         artwork.position = Vector2(640.0, 360.0)
-        artwork.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+        artwork.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
         artwork.centered = true
+        # Painterly pigment treatment: soft colour bands, paper grain and ink edges.
+        var paint_material := ShaderMaterial.new()
+        paint_material.shader = load("res://shaders/storybook_paint.gdshader")
+        artwork.material = paint_material
         layer.add_child(artwork)
         parallax.add_child(layer)
 
