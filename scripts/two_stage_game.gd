@@ -156,8 +156,31 @@ func _create_platform(at: Vector2, size: Vector2) -> void:
         Vector2(size.x / 2, size.y / 2),
         Vector2(-size.x / 2, size.y / 2)
     ])
-    visual.color = Color("#426348") if stage_number == 1 else Color("#426c75")
+    visual.color = Color("#536b4d") if stage_number == 1 else Color("#54745a")
     body.add_child(visual)
+    var stone_rim := Line2D.new()
+    stone_rim.points = PackedVector2Array([
+        Vector2(-size.x * 0.5, -size.y * 0.5 + 2.0),
+        Vector2(-size.x * 0.28, -size.y * 0.5 - 2.0),
+        Vector2(0.0, -size.y * 0.5 + 1.0),
+        Vector2(size.x * 0.24, -size.y * 0.5 - 2.0),
+        Vector2(size.x * 0.5, -size.y * 0.5 + 2.0)
+    ])
+    stone_rim.width = 5.0
+    stone_rim.default_color = Color("#b5b48a") if stage_number == 1 else Color("#a9b68a")
+    stone_rim.antialiased = true
+    body.add_child(stone_rim)
+    for moss_index in range(4):
+        var moss := Polygon2D.new()
+        var moss_x := -size.x * 0.38 + float(moss_index) * size.x * 0.24
+        moss.polygon = PackedVector2Array([
+            Vector2(moss_x, -size.y * 0.5 - 1.0),
+            Vector2(moss_x + 8.0, -size.y * 0.5 - 8.0),
+            Vector2(moss_x + 19.0, -size.y * 0.5 - 2.0),
+            Vector2(moss_x + 28.0, -size.y * 0.5 + 1.0)
+        ])
+        moss.color = Color("#82986a") if stage_number == 1 else Color("#82a875")
+        body.add_child(moss)
     world_root.add_child(body)
 
 func _create_boundary(at: Vector2) -> void:
@@ -408,7 +431,7 @@ func _build_background(number: int) -> void:
         var artwork := Sprite2D.new()
         artwork.texture = load("res://assets/backgrounds/" + prefix + "_" + layer_names[i] + ".svg")
         artwork.position = Vector2(640.0, 360.0)
-        artwork.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+        artwork.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
         artwork.centered = true
         layer.add_child(artwork)
         parallax.add_child(layer)
