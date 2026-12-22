@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - dev/two-stage-prototype
+      - dev/painted-2d-storybook
     paths:
       - "project.godot"
       - "export_presets.cfg"
@@ -25,7 +26,7 @@ jobs:
       - name: Check out prototype branch
         uses: actions/checkout@v4
         with:
-          ref: dev/two-stage-prototype
+          ref: dev/painted-2d-storybook
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
