@@ -175,6 +175,8 @@ func _animate_rig(direction: float) -> void:
         leg_back.rotation = -swing * 0.58
         arm_front.rotation = -swing * 0.48
         arm_back.rotation = swing * 0.48
+        forearm_front.rotation = maxf(0.0, swing) * 0.42
+        forearm_back.rotation = maxf(0.0, -swing) * 0.42
         shin_front.rotation = maxf(0.0, -swing) * 0.72
         shin_back.rotation = maxf(0.0, swing) * 0.72
     else:
@@ -185,16 +187,22 @@ func _animate_rig(direction: float) -> void:
         shin_back.rotation = 0.0
         arm_front.rotation = breathe
         arm_back.rotation = -breathe
+        forearm_front.rotation = 0.0
+        forearm_back.rotation = 0.0
     if jump_pose:
         leg_front.rotation = -0.65
         leg_back.rotation = 0.55
         shin_front.rotation = 0.85
         shin_back.rotation = 0.65
+        forearm_front.rotation = -0.3
+        forearm_back.rotation = 0.3
         arm_front.rotation = -0.95
         arm_back.rotation = 0.95
     if guard:
         arm_front.rotation = -1.15
         arm_back.rotation = -0.65
+        forearm_front.rotation = -0.35
+        forearm_back.rotation = -0.25
     if attack_pose:
         var attack_t := 1.0 - attack_flash / 0.34
         arm_front.rotation = lerpf(-0.35, -1.85, clampf(attack_t * 2.0, 0.0, 1.0))
