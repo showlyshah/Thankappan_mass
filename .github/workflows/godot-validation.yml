@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - dev/two-stage-prototype
+      - dev/pixel-art-64-character-animation
   workflow_dispatch:
 
 permissions:
@@ -18,7 +19,7 @@ jobs:
       - name: Check out isolated prototype branch
         uses: actions/checkout@v4
         with:
-          ref: dev/two-stage-prototype
+          ref: dev/pixel-art-64-character-animation
 
       - name: Install tools
         run: |
